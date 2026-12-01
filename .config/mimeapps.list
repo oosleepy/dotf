@@ -1,0 +1,6 @@
+[Default Applications]
+x-scheme-handler/lunarclient=lunarclient.desktop
+x-scheme-handler/discord-671636579701358592=lunarclient.desktop
+x-scheme-handler/oneclient=oneclient-url-handler.desktop
+
+[Added Associations]

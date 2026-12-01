@@ -1,0 +1,29 @@
+#Font
+font-family = Iosevka Term Nerd Font Mono
+font-style = Regular
+font-size = 13
+font-thicken = true
+
+#Window
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+window-decoration = false
+background-opacity = 0.90
+background-blur = true
+#Cursor
+cursor-style = bar 
+cursor-style-blink = false
+
+#Shell
+shell-integration = fish
+
+#Behaviour
+copy-on-select = clipboard
+window-inherit-working-directory = true
+window-inherit-font-size = true
+clipboard-read = allow
+clipboard-write = allow
+confirm-close-surface = false
+
+theme = noctalia
