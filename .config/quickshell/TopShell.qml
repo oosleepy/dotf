@@ -26,6 +26,7 @@ Scope {
     property bool trayOpen: false
     property bool notchHovered: false
     property bool pokeOnBar: true
+    property bool mediaOnBar: false
     property bool caffeine: false
     property bool shown: true
 
@@ -46,7 +47,7 @@ Scope {
     readonly property int restW: pokeOnBar ? 140 : 110
     readonly property int openW: 440
     readonly property int openH: 456
-    readonly property int notchW: open ? openW : ((notchHovered && mediaPlaying) ? 350 : (notchHovered ? 260 : (pomoSecs > 0 ? (pokeOnBar ? 196 : 168) : restW)))
+    readonly property int notchW: open ? openW : ((notchHovered && mediaPlaying) ? 350 : ((mediaOnBar && mediaPlaying) ? 300 : (notchHovered ? 260 : (pomoSecs > 0 ? (pokeOnBar ? 196 : 168) : restW))))
     readonly property int notchH: open ? openH : barH
     readonly property int maxH: openH + 20
 
@@ -171,6 +172,7 @@ Scope {
         function control(): void { root.open = !root.open; }
         function close(): void { root.open = false; }
         function bar(): void { root.open = false; root.shown = !root.shown; }
+        function media(): void { root.mediaOnBar = !root.mediaOnBar; }
         function hide(): void { root.open = false; root.shown = false; }
         function show(): void { root.shown = true; }
         function launcher(): void {
@@ -634,7 +636,7 @@ Scope {
                         height: root.barH
                         visible: !root.open || !win.primary
 
-                        readonly property bool showMediaRest: root.notchHovered && root.mediaPlaying && root.mediaTrack.length > 0
+                        readonly property bool showMediaRest: (root.notchHovered || root.mediaOnBar) && root.mediaPlaying && root.mediaTrack.length > 0
 
                         RowLayout {
                             anchors.centerIn: parent
@@ -682,6 +684,8 @@ Scope {
                                     const date = Qt.formatDateTime(root.now, "ddd, MMM d");
                                     if (root.notchHovered && root.mediaPlaying && root.mediaTrack.length > 0)
                                         return time + "  ·  " + date + "  ·  " + root.mediaTrack;
+                                    if (root.mediaOnBar && root.mediaPlaying && root.mediaTrack.length > 0)
+                                        return time + "  ·  " + root.mediaTrack;
                                     if (root.notchHovered)
                                         return time + "  ·  " + date;
                                     if (root.pomoSecs > 0)
@@ -916,6 +920,21 @@ Scope {
                                         MouseArea {
                                             anchors.fill: parent; anchors.margins: -4; cursorShape: Qt.PointingHandCursor
                                             onClicked: if (root.player && root.player.canGoNext) root.player.next()
+                                        }
+                                    }
+                                    Rectangle {
+                                        width: 24; height: 24; radius: 12
+                                        color: root.mediaOnBar ? Colors.accent : (maMediaPin.containsMouse ? Colors.fill1 : Colors.fill2)
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: "󰐃"
+                                            color: root.mediaOnBar ? Colors.bg : Colors.dim
+                                            font.family: root.fontMono; font.pixelSize: 12
+                                        }
+                                        MouseArea {
+                                            id: maMediaPin
+                                            anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                                            onClicked: root.mediaOnBar = !root.mediaOnBar
                                         }
                                     }
                                 }

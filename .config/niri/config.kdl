@@ -598,6 +598,7 @@ binds {
     Mod+D { spawn "wayscriber" "--daemon-toggle"; }
 
     Mod+N       { spawn "qs" "ipc" "call" "notch" "bar"; }   // Toggle Notch <-> Island
+    Mod+Shift+N {spawn "qs" "ipc" "call" "notch" "media";}
  }
 include "noctalia.kdl"
 
